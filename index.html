@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inziii ❤️ Rukhiii — a journey</title>
+  <!-- Fonts & styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: #f8f2f7;
+      font-family: 'Quicksand', sans-serif;
+      color: #3d3d5c;
+      scroll-behavior: smooth;
+    }
+
+    /* custom pastel palette */
+    :root {
+      --lav: #E6E6FA;
+      --pastel-pink: #FFD1DC;
+      --dream-blue: #A7C7E7;
+      --warm-gold: #F0E68C;
+      --soft-lilac: #dcd0ff;
+      --grey-love: #5d5d7a;
+    }
+
+    .scroll-container {
+      height: 100vh;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      position: relative;
+      -ms-overflow-style: none;  
+      scrollbar-width: none; 
+    }
+    .scroll-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .page {
+      height: 100vh;
+      width: 100%;
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 30% 30%, rgba(255,209,220,0.4), rgba(230,230,250,0.7));
+      backdrop-filter: blur(1px);
+      transition: background 0.5s ease;
+    }
+
+    /* 2.5D / parallax layers */
+    .parallax-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .layer-1 { transform: translateZ(0px) scale(1); }
+    .layer-2 { transform: translateZ(20px) scale(1.02); }
+    .layer-3 { transform: translateZ(40px) scale(1.05); }
+    .layer-base { transform: translateZ(0); }
+
+    /* handwritten + centered texts */
+    .handwritten {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 600;
+      font-size: clamp(2.2rem, 10vw, 4.5rem);
+      text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.6);
+      color: #4a4a6a;
+      text-align: center;
+      z-index: 30;
+      position: relative;
+      padding: 0 1rem;
+      line-height: 1.2;
+    }
+
+    .sub-hand {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #5d5d8a;
+      margin-top: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .sans-small {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 300;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+
+    /* interactive zones */
+    .interactive-area {
+      position: absolute;
+      bottom: 15%;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      z-index: 50;
+      pointer-events: all;
+    }
+
+    .bubble {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,240,0.5);
+      border-radius: 50%;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1), inset 0 0 20px rgba(255,255,255,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+      border: 2px solid rgba(255,255,255,0.8);
+      animation: float 4s infinite alternate;
+    }
+    .bubble:hover {
+      transform: scale(1.2);
+      background: rgba(255,228,225,0.8);
+      box-shadow: 0 0 30px var(--warm-gold);
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-15px); }
+    }
+
+    /* particles */
+    .particle {
+      position: absolute;
+      background: rgba(255,255,255,0.4);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* special: whispers on hover (page5) */
+    .whisper-zone {
+      position: absolute;
+      width: 200px;
+      height: 300px;
+      bottom: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      z-index: 100;
+      pointer-events: all;
+      cursor: default;
+    }
+    .whisper-zone:hover::after {
+      content: "Rukhiii... Rukhiii...";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.8);
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #4b4b7a;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      animation: whisperGlow 1.5s infinite;
+    }
+    @keyframes whisperGlow {
+      0% { opacity: 0.7; }
+      50% { opacity: 1; text-shadow: 0 0 8px #f0e68c; }
+    }
+
+    /* heart beat */
+    .heartbeat {
+      animation: heartbeat 1.5s ease infinite;
+    }
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.1); }
+      50% { transform: scale(1.2); }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    /* moon face */
+    .moon-face {
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle at 30% 30%, #fffde7, #f9f3d9);
+      border-radius: 50%;
+      box-shadow: 0 0 50px #fff3b0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    /* svg calligraphy container */
+    .calligraphy-svg {
+      width: 80%;
+      max-width: 700px;
+      filter: drop-shadow(0 0 12px rgba(240,230,140,0.6));
+    }
+
+    /* stars & fade */
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 12px gold;
+    }
+
+    /* page-specific layout */
+    .split-view {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top:0; left:0;
+    }
+    .split-left, .split-right {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* hand drawn-ish */
+    .rukhii-glow {
+      filter: drop-shadow(0 0 20px #ffb6c1);
+    }
+
+    /* micro-interactions: hover on any page gently scale */
+    .page:hover .handwritten {
+      transition: text-shadow 0.3s;
+      text-shadow: 0 0 20px #ffb3c6, 2px 2px 10px white;
+    }
+
+    /* scroll indicator soft */
+    .scroll-hint {
+      position: absolute;
+      bottom: 12px;
+      font-size: 1.2rem;
+      opacity: 0.7;
+      z-index: 200;
+      color: #5d5d7a;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-container" id="scrollContainer">
+    <!-- PAGE 1 – Pehli Nazar -->
+    <section class="page" id="page1">
+      <div class="parallax-layer layer-base" style="background: radial-gradient(circle at 60% 40%, #ffe9f4, #d9e4ff);"></div>
+      <div class="parallax-layer layer-2" style="background: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 100%22 opacity=%220.2%22><circle cx=%2230%22 cy=%2240%22 r=%223%22 fill=%22%23f9a8b8%22/><circle cx=%22150%22 cy=%2270%22 r=%225%22 fill=%22%23f9d2e0%22/></svg>'); background-repeat: repeat; opacity:0.5;"></div>
+      <!-- glowing Rukhiii -->
+      <div style="position: absolute; left: 50%; top: 45%; transform: translate(-50%,-50%); filter: drop-shadow(0 0 40px #ffb7c5); transition: all 0.3s;" class="heartbeat">
+        <span style="font-size: 7rem; font-family: 'Dancing Script', cursive; color: #ffb3c6;">Rukhiii</span>
+      </div>
+      <!-- Inziii turning head (small figure) -->
+      <div style="position: absolute; bottom: 25%; left: 15%; width: 60px; transition: transform 0.5s;">
+        <svg width="80" height="80" viewBox="0 0 100 100" style="filter: drop-shadow(0 4px 6px gray);">
+          <circle cx="40" cy="40" r="12" fill="#b8a9c9" />
+          <circle cx="36" cy="36" r="2" fill="#fff" />
+          <circle cx="44" cy="36" r="2" fill="#fff" />
+          <path d="M 34 47 Q 40 55, 46 47" stroke="#433e5a" stroke-width="3" fill="none" />
+        </svg>
+      </div>
+      <h1 class="handwritten" style="margin-top: 60vh;">Pehli Nazar</h1>
+      <div class="handwritten sub-hand" style="bottom: 20%; position: absolute;">Pehli baar jab dekha tujhe...</div>
+      <div class="scroll-hint">⌄ gently swipe ⌄</div>
+    </section>
+
+    <!-- PAGE 2 – Khayalon Mein -->
+    <section class="page" id="page2">
+      <div class="parallax-layer" style="background: #e8def0;"></div>
+      <div style="position: relative; width: 100%; height: 100%;">
+        <div style="position: absolute; top: 15%; left: 10%; font-size: 2rem; font-family: 'Dancing Script';">Inziii on a cloud ☁️</div>
+        <!-- floating bubbles container (interactive) -->
+        <div class="interactive-area" style="top: 30%;">
+          <div class="bubble" onclick="alert('Rukhiii smiling 😊')">😊</div>
+          <div class="bubble" onclick="alert('Rukhiii laughing 😂')">😂</div>
+          <div class="bubble" onclick="alert('Rukhiii thinking 🤔')">🤔</div>
+        </div>
+        <p class="handwritten" style="position: absolute; bottom: 30%; left: 0; right: 0;">Tu har pal mere khayalon mein hai...</p>
+        <!-- tiny inziii reaching -->
+        <div style="position: absolute; bottom: 20%; left: 40%; width: 50px;">
+          <svg width="100" height="100" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="15" fill="#c2b2d4" />
+            <line x1="35" y1="50" x2="10" y2="30" stroke="#433e5a" stroke-width="3" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 – Dooriyan (split screen) -->
+    <section class="page" id="page3">
+      <div class="split-view">
+        <div class="split-left" style="background: #d3e0f0; position: relative;">
+          <div style="position: absolute; top: 20%; left: 10%; font-size: 3rem;">🌧️</div>
+          <svg style="position: absolute; bottom: 30%; left: 30%;" width="80" height="150">
+            <rect x="10" y="10" width="60" height="100" fill="#b0c0d0" rx="10" />
+            <circle cx="40" cy="40" r="8" fill="#b8a9c9" />
+            <line x1="20" y1="70" x2="60" y2="70" stroke="#433e5a" stroke-width="3" />
+          </svg>
+          <p style="position: absolute; bottom: 20%;">Inziii alone</p>
+        </div>
+        <div class="split-right" style="background: #edd4e0; position: relative;">
+          <div style="position: absolute; top: 30%; right: 20%; font-size: 4rem; opacity: 0.7;">🚶‍♀️</div>
+          <p style="position: absolute; top: 60%; right: 30%;">Rukhiii walking away</p>
+        </div>
+      </div>
+      <div class="handwritten" style="position: absolute; bottom: 15%; text-align: center;">Tujhse door rehna mujhe tadpata hai...</div>
+    </section>
+
+    <!-- PAGE 4 – Ishq Mein (calligraphy letters) -->
+    <section class="page" id="page4">
+      <div style="background: #f3e3f5; width:100%; height:100%; position: relative;">
+        <!-- SVG calligraphy RUKHIII with sparkles -->
+        <svg class="calligraphy-svg" viewBox="0 0 400 200" style="position: absolute; top: 25%; left: 10%;">
+          <path id="letterR" d="M 50,150 L 50,40 Q 90,20 120,50 Q 140,75 110,110 L 160,150" stroke="#d59bb6" stroke-width="8" fill="none" stroke-linecap="round" />
+          <path d="M 180,150 L 180,40 L 260,40 Q 300,40 300,95 Q 300,150 240,150 L 200,110" stroke="#c58db5" stroke-width="8" fill="none" />
+          <!-- more letters .. simplified -->
+          <text x="240" y="100" font-family="Dancing Script" font-size="70" fill="#b299c9">U KH III</text>
+          <circle cx="90" cy="70" r="5" fill="gold" class="heartbeat" />
+        </svg>
+        <div style="position: absolute; bottom: 35%; left: 50%; transform: translateX(-50%);">
+          <span class="handwritten">Ishq hai yeh mera... sirf tujhse hai...</span>
+        </div>
+        <!-- Inziii floating among letters -->
+        <div style="position: absolute; top: 40%; left: 70%; width: 40px; animation: float 3s infinite;">😢</div>
+      </div>
+    </section>
+
+    <!-- PAGE 5 – Tere Bina (crying/dying scene) -->
+    <section class="page" id="page5">
+      <div style="background: #312e4b; width:100%; height:100%; position: relative; overflow: hidden;">
+        <!-- reverse rain upward particles -->
+        <div id="reverseRain" style="position: absolute; width:100%; height:100%;"></div>
+        <!-- Inziii on knees, fading -->
+        <div class="whisper-zone" style="bottom: 15%;"></div>
+        <div style="position: absolute; bottom: 20%; left: 45%; filter: drop-shadow(0 0 8px white); opacity:0.9; animation: fadePulse 3s infinite;">
+          <svg width="120" height="120" viewBox="0 0 100 100">
+            <circle cx="50" cy="45" r="16" fill="#cab8d9" />
+            <path d="M30 70 Q 50 85, 70 70" stroke="#433e5a" stroke-width="4" fill="none" />
+            <circle cx="40" cy="40" r="2" fill="white" />
+            <circle cx="58" cy="40" r="2" fill="white" />
+          </svg>
+        </div>
+        <!-- silhouette far away -->
+        <div style="position: absolute; top: 20%; right: 15%; font-size: 5rem; opacity:0.3;">👤</div>
+        <h1 class="handwritten" style="color: #f2daf2; position: absolute; top: 15%;">Tere bina main mar raha hoon Rukhiii...</h1>
+        <p class="sub-hand" style="color: #c1b8d9; position: absolute; bottom: 30%;">Har saans tujhe pukarti hai...</p>
+        <div style="position: absolute; top: 10%; left: 10%; font-size: 2rem;">🌙</div>
+        <script>
+          // reverse rain particles in page5 only (simulated via static)
+        </script>
+      </div>
+    </section>
+
+    <!-- PAGE 6 – Dua (transformation to light) -->
+    <section class="page" id="page6">
+      <div style="background: #1f2438; width:100%; height:100%; position: relative;">
+        <div style="position: absolute; width: 100%; height:100%; background: radial-gradient(circle at 30% 30%, #f9e6cf20, #152238);"></div>
+        <!-- glowing moon with Rukhiii face -->
+        <div style="position: absolute; top: 20%; left: 50%; transform: translateX(-50%);">
+          <div class="moon-face">🌝</div>
+          <p style="color: white; font-family: 'Dancing Script';">Rukhiii's face</p>
+        </div>
+        <!-- light particles rising -->
+        <div style="position: absolute; bottom: 10%; width: 100%; display: flex; gap: 20px; justify-content: center;">
+          <span style="font-size: 3rem; animation: float 3s infinite;">✨</span>
+          <span style="font-size: 3rem; animation: float 4s infinite;">⭐</span>
+          <span style="font-size: 3rem; animation: float 2s infinite;">💫</span>
+        </div>
+        <div class="handwritten" style="color: #ffeab3; top: 60%; position: relative;">Meri har dua mein tu hai... meri har khushi mein tu...</div>
+        <p class="sub-hand" style="color: #f0dca0;">Main tere liye mar raha hoon Rukhiii...</p>
+      </div>
+    </section>
+
+    <!-- PAGE 7 – Rukhiii Meri Jaan -->
+    <section class="page" id="page7">
+      <div style="background: #0c0c1d; width:100%; height:100%; position: relative;">
+        <div id="stars-container" style="position: absolute; width:100%; height:100%;"></div>
+        <div style="position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%); font-size: 6rem; color: #fff3bf; text-shadow: 0 0 20px #f3b3c1;">RUKHIII</div>
+        <p class="handwritten" style="color: #e5d5f0; top: 70%; position: relative;">Tu mil jaye... bas yahi hai meri manzil...</p>
+        <p style="font-family: 'Dancing Script'; color: #d5b8ff; margin-top: 80px;">- Inziii (hamesha tera)</p>
+        <script>
+          // generate stars that form a face? simplified
+          const starsDiv = document.getElementById('stars-container');
+          if(starsDiv) for(let i=0;i<80;i++) {
+            let s = document.createElement('div');
+            s.className = 'star';
+            s.style.width = s.style.height = (Math.random()*6+2)+'px';
+            s.style.left = Math.random()*100+'%';
+            s.style.top = Math.random()*100+'%';
+            s.style.animation = `pulse ${Math.random()*3+2}s infinite`;
+            starsDiv.appendChild(s);
+          }
+        </script>
+      </div>
+    </section>
+  </div>
+
+  <!-- audio simulation (whispers etc - no autoplay, but we add tiny script for heartbeat sound effect placeholder) -->
+  <script>
+    (function() {
+      // subtle: heartbeat on page1 hover & page5 whispers
+      const page1 = document.getElementById('page1');
+      const page5 = document.getElementById('page5');
+      
+      // generate reverse rain particles for page5
+      const rainContainer = document.getElementById('reverseRain');
+      if (rainContainer) {
+        for (let i = 0; i < 40; i++) {
+          let drop = document.createElement('div');
+          drop.style.position = 'absolute';
+          drop.style.width = '2px';
+          drop.style.height = '20px';
+          drop.style.background = 'rgba(220,220,255,0.3)';
+          drop.style.left = Math.random() * 100 + '%';
+          drop.style.bottom = '0';
+          drop.style.animation = `rise ${Math.random() * 4 + 3}s linear infinite`;
+          rainContainer.appendChild(drop);
+        }
+      }
+      // add keyframe rise for reverse rain
+      const styleSheet = document.createElement("style");
+      styleSheet.textContent = `@keyframes rise { 0% { transform: translateY(0); opacity: 0.2; } 100% { transform: translateY(-100vh); opacity: 0; } } @keyframes fadePulse { 0% { opacity:0.6; } 50% { opacity:1; } } @keyframes pulse { 0% { transform:scale(1); } 50% { transform:scale(1.5);opacity:0.8; } } .whisper-zone:hover::after { content:'Rukhiii... Rukhiii...'; } `;
+      document.head.appendChild(styleSheet);
+
+      // micro-interactions: heart beat on page1 glow
+      const rukhiGlow = document.querySelector('#page1 span');
+      if(rukhiGlow) rukhiGlow.classList.add('heartbeat');
+      
+      // hover whisper on page5 already done via css
+
+      // small parallax on scroll (very basic)
+      const container = document.getElementById('scrollContainer');
+      const pages = document.querySelectorAll('.page');
+      container.addEventListener('scroll', function(e) {
+        let scrollY = container.scrollTop;
+        pages.forEach((page, i) => {
+          let layer = page.querySelector('.parallax-layer');
+          if (layer) {
+            let speed = 0.1;
+            layer.style.transform = `translateY(${scrollY * speed}px)`;
+          }
+        });
+      });
+    })();
+  </script>
+  <!-- faint audio-like whispers with hover but no autoplay (browser policy) -->
+  <div style="display: none;">ambient sound would be here (lo-fi piano)</div>
+</body>
+</html>
